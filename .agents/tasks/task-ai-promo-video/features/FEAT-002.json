@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement all six scene components (HookScene, ProblemScene, ProductRevealScene, AiPrioritizationScene, SmartSchedulingScene, CallToActionScene), the PromoPropsContext, the PromoVideo orchestrator, Root.tsx composition registration, and src/index.ts entry point. Wire everything together into a fully functional Remotion video project.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Implement src/PromoPropsContext.tsx: Export PromoProps type, a React context with default values, a Provider component, and a usePromoProps() hook.",
     "Implement src/scenes/HookScene.tsx: Render hook text 'Your to-do list runs you. Not the other way around.' with tokens.fonts.display. Render logo at top-left (left: 64px, top: 48px) via staticFile('images/logo.svg'). Animate opacity 0->1 and translateY 40->0 using spring({frame, fps, config: {damping: 18, stiffness: 90}}). Use useCurrentFrame() and useVideoConfig().",
