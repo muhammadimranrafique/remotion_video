@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "chore",
   "description": "Scaffold the Remotion 4.x TypeScript project with all configuration, dependencies, directory structure, static asset placeholders, brand tokens, font loading, sample task dataset, and pure animation helper modules. This creates the entire foundation in a single pass.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create package.json with: remotion@^4.0.0, @remotion/cli@^4.0.0, @remotion/google-fonts, react, react-dom as dependencies. Add typescript, vitest, @testing-library/react, @testing-library/jest-dom, jsdom, fast-check, @types/react, @types/react-dom as devDependencies. Define scripts: dev (remotion studio), render (remotion render AiTaskManagerPromo out/ai-task-manager-promo.mp4 --codec=h264), render:vertical (remotion render AiTaskManagerPromoVertical out/ai-task-manager-promo-vertical.mp4 --codec=h264), render:gif (remotion render AiTaskManagerPromo out/ai-task-manager-promo.gif --codec=gif), typecheck (tsc --noEmit), test (vitest --run).",
     "Create tsconfig.json extending @remotion/cli/tsconfig.json with strict mode, jsx: react-jsx, noEmit, moduleResolution: bundler, include src/**/*.ts and src/**/*.tsx.",
@@ -35,5 +35,5 @@
     "Run: cd /projects/sandbox/remotion_video && npx tsc --noEmit"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Remotion 4.x @remotion/cli no longer ships a tsconfig.json to extend. Created a standalone tsconfig.json with equivalent settings (target ES2022, module preserve, moduleResolution bundler, strict, jsx react-jsx). TypeScript compiles cleanly. npm install succeeded with 480 packages."
 }
