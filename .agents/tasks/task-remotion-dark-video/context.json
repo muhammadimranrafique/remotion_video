@@ -1,0 +1,32 @@
+{
+  "project_type": "Remotion video project (React + TypeScript)",
+  "language": "TypeScript",
+  "build_system": "npm with Remotion CLI for rendering",
+  "test_framework": "Remotion built-in preview and rendering validation",
+  "build_command": "npx remotion render",
+  "test_command": "npm run build",
+  "verification_instructions": "1. Run npm install to install dependencies. 2. Run npx tsc --noEmit to check TypeScript. 3. Run npx remotion render src/index.ts MainComposition out/video.mp4 --frames=0-10 to validate rendering pipeline works.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "1. npm install in project root. 2. npx remotion preview src/index.ts for development preview. 3. npx remotion render src/index.ts MainComposition out/video.mp4 for final render.",
+  "environment_constraints": "OPEN_INTERNET - full npm registry access. Node.js v22 available. No Docker needed - Remotion runs natively on Node.",
+  "contribution_requirements": "Professional senior-developer quality. Dark theme aesthetic throughout. Clean architecture with proper TypeScript types.",
+  "key_patterns": "Remotion uses React components as video frames. Each composition is registered in a Root component. Sequences and interpolation functions create animations. AbsoluteFill for full-frame layouts.",
+  "relevant_files": [
+    "package.json",
+    "tsconfig.json",
+    "src/index.ts",
+    "src/Root.tsx",
+    "src/compositions/MainComposition.tsx",
+    "src/compositions/IntroScene.tsx",
+    "src/compositions/FeaturesScene.tsx",
+    "src/compositions/TransitionsScene.tsx",
+    "src/compositions/OutroScene.tsx",
+    "src/components/AnimatedText.tsx",
+    "src/components/ParticleBackground.tsx",
+    "src/components/GlowingCard.tsx",
+    "src/styles/theme.ts",
+    "src/lib/animations.ts",
+    "remotion.config.ts"
+  ],
+  "directory_structure": "src/ - all source code. src/compositions/ - video scenes. src/components/ - reusable animated components. src/styles/ - theme/color constants. src/lib/ - animation utilities. out/ - rendered output (gitignored)."
+}

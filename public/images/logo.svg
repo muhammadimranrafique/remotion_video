@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C5CFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#B66CFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <!-- Circuit board traces -->
+  <path d="M40 128 H100 L120 108 H180" stroke="#7C5CFF" stroke-width="3" fill="none" opacity="0.4"/>
+  <path d="M40 148 H80 L100 168 H160" stroke="#7C5CFF" stroke-width="3" fill="none" opacity="0.3"/>
+  <path d="M180 80 V120" stroke="#7C5CFF" stroke-width="3" fill="none" opacity="0.3"/>
+  <!-- Checkmark -->
+  <path d="M80 130 L112 162 L184 90" stroke="url(#accentGrad)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Circuit nodes -->
+  <circle cx="180" cy="108" r="5" fill="#7C5CFF"/>
+  <circle cx="160" cy="168" r="4" fill="#7C5CFF" opacity="0.6"/>
+  <circle cx="180" cy="80" r="4" fill="#7C5CFF" opacity="0.5"/>
+  <circle cx="40" cy="128" r="3" fill="#7C5CFF" opacity="0.4"/>
+  <circle cx="40" cy="148" r="3" fill="#7C5CFF" opacity="0.3"/>
+</svg>

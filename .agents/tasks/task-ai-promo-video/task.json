@@ -1,0 +1,7 @@
+{
+  "task_id": "task-ai-promo-video",
+  "task_description": "Build a complete Remotion 4.x promotional video project for an AI Task Manager application with dark theme, six animated scenes (Hook, Problem, ProductReveal, AiPrioritization, SmartScheduling, CallToAction), branded type system, pure animation helpers with property-based tests, and professional documentation.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}
