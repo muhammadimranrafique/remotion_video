@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement all six scene components (HookScene, ProblemScene, ProductRevealScene, AiPrioritizationScene, SmartSchedulingScene, CallToActionScene), the PromoPropsContext, the PromoVideo orchestrator, Root.tsx composition registration, and src/index.ts entry point. Wire everything together into a fully functional Remotion video project.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Implement src/PromoPropsContext.tsx: Export PromoProps type, a React context with default values, a Provider component, and a usePromoProps() hook.",
     "Implement src/scenes/HookScene.tsx: Render hook text 'Your to-do list runs you. Not the other way around.' with tokens.fonts.display. Render logo at top-left (left: 64px, top: 48px) via staticFile('images/logo.svg'). Animate opacity 0->1 and translateY 40->0 using spring({frame, fps, config: {damping: 18, stiffness: 90}}). Use useCurrentFrame() and useVideoConfig().",
@@ -30,5 +30,5 @@
     "Run: cd /projects/sandbox/remotion_video && npx remotion render AiTaskManagerPromo out/test.mp4 --codec=h264 --frames=0-10"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Render requires LD_LIBRARY_PATH set to the chrome-headless-shell directory for libnss3.so. Placeholder MP3 files from FEAT-001 were invalid (not real audio), regenerated as 1-second silent MP3 using Remotion's bundled ffmpeg. The nss package fails to install via dnf on Amazon Linux 2023 (rpm unpack error), but the bundled libnss3.so in the chrome-headless-shell directory works with LD_LIBRARY_PATH. All TypeScript compiles cleanly and render of frames 0-10 succeeds."
 }
