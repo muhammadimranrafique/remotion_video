@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement all six scene components (HookScene, ProblemScene, ProductRevealScene, AiPrioritizationScene, SmartSchedulingScene, CallToActionScene), the PromoPropsContext, the PromoVideo orchestrator, Root.tsx composition registration, and src/index.ts entry point. Wire everything together into a fully functional Remotion video project.",
+  "status": "pending",
+  "steps": [
+    "Implement src/PromoPropsContext.tsx: Export PromoProps type, a React context with default values, a Provider component, and a usePromoProps() hook.",
+    "Implement src/scenes/HookScene.tsx: Render hook text 'Your to-do list runs you. Not the other way around.' with tokens.fonts.display. Render logo at top-left (left: 64px, top: 48px) via staticFile('images/logo.svg'). Animate opacity 0->1 and translateY 40->0 using spring({frame, fps, config: {damping: 18, stiffness: 90}}). Use useCurrentFrame() and useVideoConfig().",
+    "Implement src/scenes/ProblemScene.tsx: Render 8 to-do rows from sampleTasks.slice(0, 8). Animate each row translateX from -1920 to 0 using interpolate with stagger of 4 frames starting at frame 30. For frame >= 150, render overlay 'Which one matters most?' at 60% height.",
+    "Implement src/scenes/ProductRevealScene.tsx: Center logo with flex. Read productName and tagline from usePromoProps(). Render product name 120px below logo center, tagline 64px below product name. Animate logo scale from 0.6 to 1.0 via spring with config {damping: 12, stiffness: 120, mass: 0.8}.",
+    "Implement src/scenes/AiPrioritizationScene.tsx: Render 8+ rows with title, due date, AI score, and 'AI' badge. Use sortedDestinationIndex for reorder animation between frames 90-240. Show AI badges at frame >= 90. Show 'Auto-prioritized in 0.3s' callout at frame >= 300 anchored top-right with margin 80px.",
+    "Implement src/scenes/SmartSchedulingScene.tsx: Render 7-column x 12-row CSS grid. Animate 6+ task blocks sliding in with 12-frame stagger starting at frame 60. Color blocks via priorityToColor. Show 'Smart Scheduling' label at frame >= 300.",
+    "Implement src/scenes/CallToActionScene.tsx: Render 'Try it free' button at 55% height. Read ctaUrl from usePromoProps(), render below button with 48px offset. Animate button scale 0.8->1.0 via spring. For frame >= 60, apply pulsing boxShadow via pulseBlur().",
+    "Implement src/PromoVideo.tsx: Accept PromoProps, provide via context. Define SCENES array with durations (150, 240, 240, 450, 420, 300). Use computeTimeline with overlap 15. Mount Sequences for each scene. Mount Audio for voiceover (volume 1.0) and music (volume callback using musicVolume). Wrap in AbsoluteFill with background color.",
+    "Implement src/Root.tsx: Import loadFonts for side effects. Define default props. Register AiTaskManagerPromo (1920x1080) and AiTaskManagerPromoVertical (1080x1920) compositions, both 30fps, 1800 frames.",
+    "Implement src/index.ts: Single line registerRoot(Root).",
+    "Run npx tsc --noEmit to verify everything compiles.",
+    "Run npx remotion render AiTaskManagerPromo out/test.mp4 --codec=h264 --frames=0-10 to verify the render pipeline works end-to-end."
+  ],
+  "acceptance_criteria": [
+    "npx tsc --noEmit passes with zero errors",
+    "All six scene files exist in src/scenes/ with proper implementations",
+    "src/PromoVideo.tsx mounts all scenes in Sequences with correct from/duration values",
+    "src/Root.tsx registers both compositions with correct dimensions and fps",
+    "src/index.ts calls registerRoot",
+    "A test render of frames 0-10 completes without errors"
+  ],
+  "verification": [
+    "Run: cd /projects/sandbox/remotion_video && npx tsc --noEmit",
+    "Run: cd /projects/sandbox/remotion_video && npx remotion render AiTaskManagerPromo out/test.mp4 --codec=h264 --frames=0-10"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

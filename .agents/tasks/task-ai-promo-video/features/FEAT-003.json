@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Add property-based tests for the pure animation helpers and a comprehensive README.md documenting the project.",
+  "status": "pending",
+  "steps": [
+    "Create vitest.config.ts at project root with jsdom environment for React component tests.",
+    "Create tests/animation/timeline.test.ts: Property test for computeTimeline using fast-check. Verify slots[0].from === 0, slots[i].from === sum of preceding durations, non-final slots get overlap added, final slot keeps raw duration.",
+    "Create tests/animation/audio.test.ts: Property test for musicVolume. Verify piecewise behavior (0.25 before fade, 0 after total, linear in between) and monotonic non-increasing.",
+    "Create tests/animation/priorityColor.test.ts: Property test for priorityToColor. Valid integers 1-10 map to priorityScale entries, everything else maps to priorityDefault.",
+    "Create tests/animation/sortedDestination.test.ts: Property test for sortedDestinationIndex. Verify reorder matches stable descending sort by aiPriority.",
+    "Create tests/animation/pulse.test.ts: Property test for pulseBlur. Verify bounded [16, 32] and 45-frame periodic.",
+    "Create tests/data/sampleTasks.test.ts: Test toAiPriority factory - valid integers pass, invalid values throw RangeError.",
+    "Write a professional README.md documenting: project overview, scripts (dev, render, render:vertical, render:gif, typecheck, test), architecture overview, brand tokens location, sample dataset location, static asset directories, and how to customize.",
+    "Run npx vitest --run to verify all tests pass."
+  ],
+  "acceptance_criteria": [
+    "npx vitest --run passes all tests",
+    "Property tests cover all six correctness properties from the design document",
+    "Each test uses fast-check with at least 100 runs",
+    "README.md documents all npm scripts and project structure",
+    "toAiPriority test validates both success and failure paths"
+  ],
+  "verification": [
+    "Run: cd /projects/sandbox/remotion_video && npx vitest --run"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

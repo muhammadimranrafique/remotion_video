@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Scaffold the Remotion 4.x TypeScript project with all configuration, dependencies, directory structure, static asset placeholders, brand tokens, font loading, sample task dataset, and pure animation helper modules. This creates the entire foundation in a single pass.",
+  "status": "in_progress",
+  "steps": [
+    "Create package.json with: remotion@^4.0.0, @remotion/cli@^4.0.0, @remotion/google-fonts, react, react-dom as dependencies. Add typescript, vitest, @testing-library/react, @testing-library/jest-dom, jsdom, fast-check, @types/react, @types/react-dom as devDependencies. Define scripts: dev (remotion studio), render (remotion render AiTaskManagerPromo out/ai-task-manager-promo.mp4 --codec=h264), render:vertical (remotion render AiTaskManagerPromoVertical out/ai-task-manager-promo-vertical.mp4 --codec=h264), render:gif (remotion render AiTaskManagerPromo out/ai-task-manager-promo.gif --codec=gif), typecheck (tsc --noEmit), test (vitest --run).",
+    "Create tsconfig.json extending @remotion/cli/tsconfig.json with strict mode, jsx: react-jsx, noEmit, moduleResolution: bundler, include src/**/*.ts and src/**/*.tsx.",
+    "Create directory structure: src/, src/scenes/, src/brand/, src/data/, src/animation/, public/, public/images/, public/audio/, public/fonts/. Create .gitignore with out/ and node_modules/.",
+    "Create public/images/logo.svg - a simple SVG placeholder logo (a stylized checkmark or abstract mark, 256x256).",
+    "Create public/audio/voiceover.mp3 and public/audio/music.mp3 as minimal valid MP3 placeholder files (can be tiny silent files).",
+    "Implement src/brand/tokens.ts: Export colors (background: '#0B1020', surface: '#161B2C', textPrimary: '#F4F6FB', textSecondary: '#A4ACC4', accent: '#7C5CFF', priorityScale: 10-element tuple of hex colors, priorityDefault: '#5C6B8A'), fonts (display, body, mono stacks), logoPath ('images/logo.svg'), productName ('TaskPilot'), BrandTokens type, and tokens constant.",
+    "Implement src/brand/loadFonts.ts: Use @remotion/google-fonts/Inter to load Inter font. Invoke loadFont() at module evaluation time.",
+    "Implement src/data/sampleTasks.ts: Define AiPriority branded type (number & { readonly __brand: 'AiPriority' }), toAiPriority factory (throws RangeError for invalid), Task type (id, title, dueDate, aiPriority, estimatedMinutes), and sampleTasks array with 12+ entries.",
+    "Implement src/animation/timeline.ts: Export TimelineSlot type and computeTimeline function.",
+    "Implement src/animation/audio.ts: Export musicVolume function with piecewise behavior.",
+    "Implement src/animation/priorityColor.ts: Export priorityToColor function.",
+    "Implement src/animation/sortedDestination.ts: Export sortedDestinationIndex function.",
+    "Implement src/animation/pulse.ts: Export pulseBlur function (45-frame periodic, bounded 16-32).",
+    "Run npm install to install all dependencies.",
+    "Run npx tsc --noEmit to verify TypeScript compiles cleanly."
+  ],
+  "acceptance_criteria": [
+    "npm install completes successfully",
+    "npx tsc --noEmit passes with zero errors",
+    "package.json has all required scripts (dev, render, render:vertical, render:gif, typecheck, test)",
+    "package.json declares remotion@^4.0.0 in dependencies",
+    "src/brand/tokens.ts exports colors, fonts, logoPath, productName with correct values",
+    "src/data/sampleTasks.ts exports sampleTasks with at least 12 entries and the AiPriority branded type",
+    "All animation helper modules exist and export their respective functions",
+    "public/images/logo.svg, public/audio/voiceover.mp3, public/audio/music.mp3 exist"
+  ],
+  "verification": [
+    "Run: cd /projects/sandbox/remotion_video && npm install",
+    "Run: cd /projects/sandbox/remotion_video && npx tsc --noEmit"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,30 @@
+{
+  "name": "remotion-ai-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render AiTaskManagerPromo out/ai-task-manager-promo.mp4 --codec=h264",
+    "render:vertical": "remotion render AiTaskManagerPromoVertical out/ai-task-manager-promo-vertical.mp4 --codec=h264",
+    "render:gif": "remotion render AiTaskManagerPromo out/ai-task-manager-promo.gif --codec=gif",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "remotion": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0",
+    "@testing-library/react": "^14.0.0",
+    "@testing-library/jest-dom": "^6.0.0",
+    "jsdom": "^23.0.0",
+    "fast-check": "^3.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  }
+}
