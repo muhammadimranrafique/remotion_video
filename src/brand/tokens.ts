@@ -1,3 +1,5 @@
+import { fontFamily } from './loadFonts';
+
 export const colors = {
   background: '#0B1020',
   surface: '#161B2C',
@@ -12,8 +14,8 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  display: 'Inter, system-ui, sans-serif',
-  body: 'Inter, system-ui, sans-serif',
+  display: `${fontFamily}, system-ui, sans-serif`,
+  body: `${fontFamily}, system-ui, sans-serif`,
   mono: 'JetBrains Mono, ui-monospace, monospace',
 } as const;
 

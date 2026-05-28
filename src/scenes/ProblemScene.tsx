@@ -12,7 +12,7 @@ const tasks = sampleTasks.slice(0, 8);
 
 export const ProblemScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const { height } = useVideoConfig();
+  const { width, height } = useVideoConfig();
 
   return (
     <AbsoluteFill
@@ -28,7 +28,7 @@ export const ProblemScene: React.FC = () => {
         const translateX = interpolate(
           frame,
           [30 + i * 4, 30 + i * 4 + 90],
-          [-1920, 0],
+          [-width, 0],
           { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' },
         );
 

@@ -26,6 +26,13 @@ export const PromoVideo: React.FC<PromoProps> = (props) => {
   const { durationInFrames } = useVideoConfig();
   const slots = computeTimeline(SCENES, OVERLAP);
 
+  const totalSceneDuration = SCENES.reduce((sum, s) => sum + s.durationInFrames, 0);
+  if (totalSceneDuration !== durationInFrames) {
+    throw new Error(
+      `Scene durations sum to ${totalSceneDuration} but composition is ${durationInFrames} frames`,
+    );
+  }
+
   return (
     <AbsoluteFill style={{ backgroundColor: tokens.colors.background }}>
       <PromoPropsProvider value={props}>
