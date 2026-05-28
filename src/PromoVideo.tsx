@@ -5,17 +5,17 @@ import { computeTimeline } from './animation/timeline';
 import { musicVolume } from './animation/audio';
 import { tokens } from './brand/tokens';
 import { HookScene } from './scenes/HookScene';
-import { ProblemScene } from './scenes/ProblemScene';
-import { ProductRevealScene } from './scenes/ProductRevealScene';
-import { AiPrioritizationScene } from './scenes/AiPrioritizationScene';
+import { RequirementsScene } from './scenes/RequirementsScene';
+import { DesignScene } from './scenes/DesignScene';
+import { TasksScene } from './scenes/TasksScene';
 import { SmartSchedulingScene } from './scenes/SmartSchedulingScene';
 import { CallToActionScene } from './scenes/CallToActionScene';
 
 const SCENES = [
   { id: 'HookScene', Component: HookScene, durationInFrames: 150 },
-  { id: 'ProblemScene', Component: ProblemScene, durationInFrames: 240 },
-  { id: 'ProductRevealScene', Component: ProductRevealScene, durationInFrames: 240 },
-  { id: 'AiPrioritizationScene', Component: AiPrioritizationScene, durationInFrames: 450 },
+  { id: 'RequirementsScene', Component: RequirementsScene, durationInFrames: 240 },
+  { id: 'DesignScene', Component: DesignScene, durationInFrames: 240 },
+  { id: 'TasksScene', Component: TasksScene, durationInFrames: 450 },
   { id: 'SmartSchedulingScene', Component: SmartSchedulingScene, durationInFrames: 420 },
   { id: 'CallToActionScene', Component: CallToActionScene, durationInFrames: 300 },
 ] as const;
