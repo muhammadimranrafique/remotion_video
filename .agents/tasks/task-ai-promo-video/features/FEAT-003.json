@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Add property-based tests for the pure animation helpers and a comprehensive README.md documenting the project.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create vitest.config.ts at project root with jsdom environment for React component tests.",
     "Create tests/animation/timeline.test.ts: Property test for computeTimeline using fast-check. Verify slots[0].from === 0, slots[i].from === sum of preceding durations, non-final slots get overlap added, final slot keeps raw duration.",
